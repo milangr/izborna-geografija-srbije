@@ -3,7 +3,7 @@
   window.renderMunicipalityTable = ({visible, currentId, elements, model, formatting, actions}) => {
     const {table, tableBody, tableFoot, columnVisibility} = elements;
     const {columns, selectedRows, syncFilters, regionFilter, districtFilter, tableRegions, developmentLabels,
-      maxDifferencePer1000, maxVoteDifference, maxWage, maxListVotes, maxSnsVotes} = model;
+      maxDifferencePer1000, maxVoteDifference, maxWage, maxPartyVotes} = model;
     const {wholeNumber, isDifference, totalValues} = formatting;
     const {isSelectableRow, updateTableStatus, choose, chooseSpecial, renderTable} = actions;
     const get = id => document.getElementById(id);
@@ -116,8 +116,7 @@
           cell.className = 'share-cell';
           const bar = document.createElement('span');
           bar.className = 'share-bar ' + (key === 'votes' || key === 'listVotes' ? 'list3-bar' : 'list1-bar');
-          const scale = key === 'votes' || key === 'snsShare' ? 100
-            : key === 'listVotes' ? maxListVotes : maxSnsVotes;
+          const scale = key === 'votes' || key === 'snsShare' ? 100 : maxPartyVotes;
           bar.style.setProperty('--bar-width', 100 * Math.max(0, Math.min(1, entry[key] / scale)) + '%');
           const fill = document.createElement('span');
           fill.className = 'share-fill';

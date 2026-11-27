@@ -21,7 +21,7 @@
   }, {passive: false});
 
   const {data, specialResults, tableData, developmentLabels, maxVoteDifference, maxDifferencePer1000,
-    maxWage, maxListVotes, maxSnsVotes, byId} = window.createElectionDataModel(window);
+    maxWage, maxPartyVotes, byId} = window.createElectionDataModel(window);
   const regions = {
     RS11: 'Beogradski region',
     RS12: 'Vojvodina',
@@ -263,7 +263,7 @@
     window.renderMunicipalityTable({visible, currentId: selectedSpecial?.id || selected?.id,
       elements: {table, tableBody, tableFoot, columnVisibility},
       model: {columns, selectedRows, syncFilters, regionFilter, districtFilter, tableRegions, developmentLabels,
-        maxDifferencePer1000, maxVoteDifference, maxWage, maxListVotes, maxSnsVotes},
+        maxDifferencePer1000, maxVoteDifference, maxWage, maxPartyVotes},
       formatting: {wholeNumber, isDifference, totalValues},
       actions: {isSelectableRow, updateTableStatus, choose, chooseSpecial, renderTable},
     });
