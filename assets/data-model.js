@@ -31,7 +31,10 @@
     const maxVoteDifference = Math.max(1, ...tableData.map(entry => Math.abs(entry.voteDifference || 0)));
     const maxDifferencePer1000 = Math.max(1, ...tableData.map(entry => Math.abs(entry.differencePer1000 || 0)));
     const maxWage = Math.max(1, ...tableData.map(entry => entry.averageNetWage2025 || 0));
+    const maxListVotes = Math.max(1, ...tableData.map(entry => Number.isFinite(entry.listVotes) ? entry.listVotes : 0));
+    const maxSnsVotes = Math.max(1, ...tableData.map(entry => Number.isFinite(entry.snsVotes) ? entry.snsVotes : 0));
     const byId = new Map(tableData.map(entry => [entry.id, entry]));
-    return {data, specialResults, tableData, developmentLabels, maxVoteDifference, maxDifferencePer1000, maxWage, byId};
+    return {data, specialResults, tableData, developmentLabels, maxVoteDifference, maxDifferencePer1000,
+      maxWage, maxListVotes, maxSnsVotes, byId};
   };
 })();
