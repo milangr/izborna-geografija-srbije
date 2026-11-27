@@ -2,7 +2,8 @@
   'use strict';
   window.createScatter = ({model, formatting, view, interaction}) => {
     const {data, mappedSpecialResults, byId, metrics, regions, selectedRegions, developmentLabels, xyReferences} = model;
-    const {metricLabel, legendMetricLabel, metricValue, isDifference, percent, number, wageEur, metricClass, rangeLabels, xyReferenceLabel} = formatting;
+    const {metricLabel, legendMetricLabel, metricValue, isDifference, percent, number, wageEur,
+      mapColorClass, mapRangeLabels, mapDevelopmentGroup, mapMetricLabel, xyReferenceLabel} = formatting;
     const {metricSelect, showPlotValues, summarizeSelectedRegions, isChartVisible} = view;
     const {touchPair, wheelScale, onChoose, onHover} = interaction;
     const {describeDistribution} = window.electionCalculations;
@@ -381,9 +382,9 @@
         if (colorKey === 'region') delete dot.dataset.level;
         else if (colorKey === 'developmentGroup2014') {
           delete dot.dataset.level;
-          if (Number.isFinite(entry[colorKey])) dot.dataset.development = entry[colorKey];
+          if (Number.isFinite(entry[colorKey])) dot.dataset.development = mapDevelopmentGroup(entry[colorKey]);
         }
-        else if (Number.isFinite(entry[colorKey])) dot.dataset.level = metricClass(entry[colorKey], metrics[colorKey].breaks);
+        else if (Number.isFinite(entry[colorKey])) dot.dataset.level = mapColorClass(entry[colorKey], colorKey);
         else delete dot.dataset.level;
         marks.append(dot);
       }
@@ -406,7 +407,7 @@
         title.className = 'scatter-color-title';
         title.textContent = 'Boja · ' + legendMetricLabel(colorKey);
         legend.append(title);
-        for (const [code, label] of Object.entries(developmentLabels)) {
+        for (const [code, label] of [[4, 'IV · V'], [3, 'III'], [2, 'II'], [1, 'I']]) {
           const item = document.createElement('li');
           item.dataset.development = code;
           item.textContent = label;
@@ -415,9 +416,9 @@
       } else {
         const title = document.createElement('li');
         title.className = 'scatter-color-title';
-        title.textContent = 'Boja · ' + legendMetricLabel(colorKey);
+        title.textContent = 'Boja · ' + mapMetricLabel(colorKey);
         legend.append(title);
-        rangeLabels(colorKey).forEach((label, index) => {
+        mapRangeLabels(colorKey).forEach((label, index) => {
           const item = document.createElement('li');
           item.dataset.level = index;
           item.textContent = label;

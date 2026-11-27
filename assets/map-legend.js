@@ -50,7 +50,7 @@
     const colorCaptionText = addLegendFilterHelp(colorCaption, 'map-numeric-filter-tip');
     const numericHead = colorMatrix.querySelector('thead tr');
     numericHead.replaceChildren(document.createElement('th'));
-    for (let level = 0; level < 3; level++) {
+    for (let level = 0; level < 4; level++) {
       const heading = document.createElement('th');
       heading.scope = 'col';
       heading.dataset.filterKind = 'column';
@@ -67,7 +67,7 @@
       heading.dataset.filterKind = 'row';
       heading.dataset.filterRow = 2 - density;
       row.append(heading);
-      for (let level = 0; level < 3; level++) {
+      for (let level = 0; level < 4; level++) {
         const cell = document.createElement('td');
         cell.dataset.filterKind = 'cell';
         cell.dataset.filterRow = 2 - density;
@@ -92,13 +92,13 @@
     const developmentHead = document.createElement('thead');
     const developmentHeadRow = document.createElement('tr');
     developmentHeadRow.append(document.createElement('th'));
-    const developmentColumns = [5, 3, 1];
+    const developmentColumns = [4, 3, 2, 1];
     for (const [index] of developmentColumns.entries()) {
       const heading = document.createElement('th');
       heading.scope = 'col';
       heading.dataset.filterKind = 'column';
       heading.dataset.filterColumn = index;
-      heading.textContent = ['V', 'III · IV', 'I · II'][index];
+      heading.textContent = ['IV · V', 'III', 'II', 'I'][index];
       developmentHeadRow.append(heading);
     }
     developmentHead.append(developmentHeadRow);
@@ -145,10 +145,6 @@
       });
       table.querySelector('thead th').append(clear);
     }
-    const developmentNote = document.createElement('p');
-    developmentNote.className = 'map-development-note';
-    developmentNote.textContent = 'V = devastirano; po uredbi podgrupa IV';
-    mapLegend.append(developmentNote);
     const textureCaption = document.createElement('p');
     textureCaption.className = 'map-legend-label';
     mapLegend.prepend(textureCaption);
@@ -196,7 +192,7 @@
       const kind = target.dataset.filterKind;
       const row = Number(target.dataset.filterRow);
       const column = Number(target.dataset.filterColumn);
-      if (kind === 'row') return [0, 1, 2].map(index => row + ':' + index);
+      if (kind === 'row') return [0, 1, 2, 3].map(index => row + ':' + index);
       if (kind === 'column') return [0, 1, 2].map(index => index + ':' + column);
       return [row + ':' + column];
     }
@@ -245,7 +241,6 @@
       state.matrixSelection = new Set();
       updateMatrixFilterSelection();
       const color = mapColor.value;
-      mapColor.closest('.map-panel').classList.toggle('is-normalized-difference', color === 'differencePer1000');
       const texture = mapTexture.value;
       for (const entry of data) {
         const unit = get(entry.id);
@@ -278,7 +273,6 @@
       colorMatrix.hidden = color === 'region' || color === 'developmentGroup2014';
       regionLegend.hidden = color !== 'region';
       developmentLegend.hidden = color !== 'developmentGroup2014';
-      developmentNote.hidden = color !== 'developmentGroup2014';
       mapLegend.classList.toggle('is-matrix', !colorMatrix.hidden);
       mapLegend.classList.toggle('is-development', color === 'developmentGroup2014');
       if (color !== 'region') colorCaptionText.textContent = 'Boja · ' + mapMetricLabel(color);

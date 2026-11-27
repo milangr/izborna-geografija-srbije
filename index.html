@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Izborna geografija Srbije - mapa opština i gradova">
   <title>Izborna geografija Srbije</title>
   <link rel="icon" href="./assets/favicon.ico" type="image/x-icon" sizes="any">
-  <link rel="stylesheet" href="./assets/style.css?v=20261121-summary-responsive-1">
+  <link rel="stylesheet" href="./assets/style.css?v=20261127-four-colors-3">
   <script src="./data/data.js" defer></script>
   <script src="./data/beograd-results.js" defer></script>
   <script src="./data/beograd-shapes.js" defer></script>
@@ -31,10 +31,10 @@
   <script src="./assets/filters.js?v=20261112-refactor-1" defer></script>
   <script src="./assets/choice-filter.js?v=20261112-refactor-1" defer></script>
   <script src="./assets/scatter-viewport.js?v=20261112-refactor-4" defer></script>
-  <script src="./assets/scatter.js?v=20261115-fixed-hover-1" defer></script>
+  <script src="./assets/scatter.js?v=20261127-four-colors-1" defer></script>
   <script src="./assets/map-view.js?v=20261112-1" defer></script>
   <script src="./assets/table-view.js?v=20261115-list-bars-1" defer></script>
-  <script src="./assets/map-legend.js?v=20261112-legend-scale-1" defer></script>
+  <script src="./assets/map-legend.js?v=20261127-four-colors-2" defer></script>
   <script src="./assets/table-header.js?v=20261117-list-labels-1" defer></script>
   <script src="./assets/data-model.js?v=20261113-age-1" defer></script>
   <script src="./assets/metric-definitions.js?v=20261117-list-labels-1" defer></script>
@@ -42,7 +42,7 @@
   <script src="./assets/metric-readout.js?v=20261113-dash-1" defer></script>
   <script src="./assets/view-preferences.js?v=20261113-intro-1" defer></script>
   <script src="./assets/selection-summary.js?v=20261115-count-bars-1" defer></script>
-  <script src="./assets/app.js?v=20261113-age-bars-1" defer></script>
+  <script src="./assets/app.js?v=20261127-four-colors-5" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -445,7 +445,8 @@
             <ul class="notes-list">
               <li><strong>Izbori:</strong> udjeli glasova za SL i SNS računaju se od važećih glasova; razlika je broj glasova za SL minus broj glasova za SNS. Udio nevažećih listića računa se od listića pronađenih u kutijama, a izlaznost od upisanih birača.</li>
               <li><strong>Demografija:</strong> gustina je godišnji prosjek stanovnika 2025. podijeljen površinom. Svih pet starosnih udjela koristi Popis 2022. i ukupno stanovništvo opštine iz tog popisa kao imenilac; razredi se ne preklapaju. Udio višeg ili visokog obrazovanja odnosi se na stanovnike od 15 godina naviše iz Popisa 2022.</li>
-              <li><strong>Razvijenost:</strong> I je iznad republičkog prosjeka, II 80-100%, III 60-80%, IV ispod 60%. Devastirane opštine (ispod 50%) prikazane su zasebno kao V, ali po uredbi pripadaju grupi IV. Podaci su iz 2014, a ne procjena za 2025. ili 2026.</li>
+              <li><strong>Razvijenost:</strong> I je iznad republičkog prosjeka, II 80-100%, III 60-80%, IV ispod 60%. Devastirane opštine (ispod 50%) u podacima i na osama grafikona označene su kao V, ali po uredbi pripadaju grupi IV; u skali boja spojene su s IV. Podaci su iz 2014, a ne procjena za 2025. ili 2026.</li>
+              <li><strong>Skale boja:</strong> Boje mape i XY krugova koriste iste četiri klase: narandžastu, svijetlonarandžastu, svijetloplavu i plavu. Pragovi razlike na 1.000 izašlih su −50, 0 i 50, razlike glasova −5.000, 0 i 5.000, a zarada 750, 800 i 850 €. Udjeli SNS i SL koriste zajedničke fiksne pragove 35%, 50% i 65%. Ostali brojčani pokazatelji koriste zaokružene kvartile svih opština s dostupnim podatkom; pragovi se ne mijenjaju filtriranjem. Razvijenost ide od IV (uključujući devastiranu podgrupu V) do I. Regije imaju zasebne kategorijske boje. Gustina tačaka na mapi zadržava tri nivoa.</li>
               <li><strong>Zbirni prikazi:</strong> bez odabrane opštine polja iznad mape i XY grafikona sažimaju uključene regije. Brojevi se sabiraju; izborni udjeli, izlaznost i gustina računaju se iz zbirnih vrijednosti. Starosni udjeli računaju se iz zbira stanovnika po razredima i ukupnog broja stanovnika Popisa 2022. u opštinama s dostupnim podatkom. Udio višeg/visokog obrazovanja ponderisan je procijenjenim stanovništvom 2025.</li>
             </ul>
           </section>

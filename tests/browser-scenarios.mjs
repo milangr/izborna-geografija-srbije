@@ -64,15 +64,38 @@ export async function runScenarios({evaluate, cdp, reload}) {
     document.querySelector('.scatter-plot').dispatchEvent(new PointerEvent('pointerleave'));
     return correct && tip.hidden;
   })()`);
-  await check('map difference classes use zero and fifty', `(() => {
+  await check('map difference classes are symmetric around zero', `(() => {
     const model = window.createElectionDataModel(window);
     const entries = [...model.byId.values()].filter(entry => Number.isFinite(entry.differencePer1000)
       && document.getElementById(entry.id));
     const legend = document.querySelector('.map-numeric-legend').textContent;
     return entries.some(entry => entry.differencePer1000 > -50 && entry.differencePer1000 < 0)
       && entries.every(entry => document.getElementById(entry.id).classList.contains(
-        'v' + (entry.differencePer1000 < 0 ? 0 : entry.differencePer1000 >= 50 ? 2 : 1)))
-      && ['< 0', '0-50', '≥ 50'].every(label => legend.includes(label));
+        'v' + (entry.differencePer1000 < -50 ? 0 : entry.differencePer1000 < 0 ? 1 : entry.differencePer1000 < 50 ? 2 : 3)))
+      && ['< -50', '-50 - 0', '0 - +50', '≥ +50'].every(label => legend.includes(label));
+  })()`);
+  await check('all map and XY color choices share four classes and row filters include the fourth column', `(() => {
+    const model = window.createElectionDataModel(window);
+    const keys = [...qa.get('map-color').options].map(option => option.value);
+    const correct = keys.every(key => {
+      qa.change('map-color', key); qa.change('scatter-color', key);
+      const table = document.querySelector(key === 'developmentGroup2014' ? '.map-development-legend' : '.map-numeric-legend');
+      const labels = [...table.querySelectorAll('thead th')].slice(1).map(cell => cell.textContent);
+      const legend = [...document.querySelectorAll('.scatter-regions li')].slice(1);
+      if (labels.length !== 4 || table.querySelectorAll('tbody td').length !== 12
+        || labels.join('|') !== legend.map(item => item.textContent).join('|')) return false;
+      const sameColors = model.data.filter(entry => Number.isFinite(entry[key])).every(entry => {
+        const unit = qa.get(entry.id);
+        const dot = document.querySelector('.scatter-mark[data-unit-id="' + entry.id + '"]');
+        return getComputedStyle(unit).fill === getComputedStyle(dot).fill;
+      });
+      const row = table.querySelector('tbody th'); row.click();
+      const allFourSelected = table.querySelectorAll('tbody tr:first-child td[aria-pressed="true"]').length === 4;
+      table.querySelector('.map-legend-clear').click();
+      return sameColors && allFourSelected;
+    });
+    qa.change('map-color', 'differencePer1000'); qa.change('scatter-color', 'region');
+    return correct;
   })()`);
   await check('thousands unit starts a new line in map row legend', `(() => {
     const label = document.querySelector('.map-panel .map-legend-label');
@@ -138,7 +161,8 @@ export async function runScenarios({evaluate, cdp, reload}) {
       if (sidebar?.textContent !== format(all[key])) return false;
       const bar = sidebar.querySelector('.selection-summary-age-bar');
       if (ages.includes(key) && (!bar || Math.abs(parseFloat(bar.style.width) - 100 * all[key] / largest) > .01)) return false;
-      if (key === 'higherEducationShare' && bar) return false;
+      if (key === 'higherEducationShare' && (!bar?.classList.contains('education-bar')
+        || Math.abs(parseFloat(bar.style.width) - all[key]) > .01)) return false;
       qa.change('region-box-y', key);
       const regionTotal = document.querySelector('.region-bars-column[data-region="RS11"] .region-box-total');
       if (regionTotal?.textContent !== format(belgrade[key])) return false;

@@ -124,7 +124,7 @@
   const legendMetricLabel = key => legendScale(key).label;
   function rangeLabels(key) {
     const [low, high] = metrics[key].breaks.map(legendScale(key).format);
-    return ['< ' + low, low + '-' + high, '≥ ' + high];
+    return ['< ' + low, low + ' - ' + high, '≥ ' + high];
   }
   const mapBreaks = {};
   for (const key of Object.keys(metrics)) {
@@ -133,26 +133,31 @@
     if (!values.length) continue;
     const quantile = (items, fraction) => items[Math.min(items.length - 1, Math.ceil(items.length * fraction) - 1)];
     if (key === 'differencePer1000') {
-      mapBreaks[key] = [0, 50];
+      mapBreaks[key] = [-50, 0, 50];
     } else if (key === 'averageNetWage2025') {
-      mapBreaks[key] = metrics[key].breaks;
+      mapBreaks[key] = [750, 800, 850];
+    } else if (key === 'votes' || key === 'snsShare') {
+      mapBreaks[key] = [35, 50, 65];
     } else if (isDifference(key)) {
-      mapBreaks[key] = metrics[key].breaks;
+      mapBreaks[key] = [-5000, 0, 5000];
     } else {
       const centralSpread = quantile(values, .8) - quantile(values, .2);
       const step = 10 ** Math.floor(Math.log10(centralSpread / 4 || 1));
-      mapBreaks[key] = [1 / 3, 2 / 3].map(fraction => Math.round(quantile(values, fraction) / step) * step);
-      if (mapBreaks[key][1] <= mapBreaks[key][0]) mapBreaks[key][1] = mapBreaks[key][0] + step;
+      mapBreaks[key] = [.25, .5, .75].map(fraction => Number((Math.round(quantile(values, fraction) / step) * step).toPrecision(12)));
+      for (let index = 1; index < 3; index++) {
+        if (mapBreaks[key][index] <= mapBreaks[key][index - 1]) {
+          mapBreaks[key][index] = Number((mapBreaks[key][index - 1] + step).toPrecision(12));
+        }
+      }
     }
   }
   const mapColorClass = (value, key) =>
     mapBreaks[key].reduce((level, boundary) => level + (value >= boundary), 0);
   const mapRangeLabels = key => {
-    if (key === 'differencePer1000') return ['< 0', '0-50', '≥ 50'];
     const breaks = mapBreaks[key].map(legendScale(key, mapBreaks[key]).format);
-    return ['< ' + breaks[0], breaks[0] + '-' + breaks[1], '≥ ' + breaks[1]];
+    return ['< ' + breaks[0], ...breaks.slice(1).map((boundary, index) => breaks[index] + ' - ' + boundary), '≥ ' + breaks.at(-1)];
   };
-  const mapDevelopmentGroup = code => code <= 2 ? 1 : code <= 4 ? 3 : 5;
+  const mapDevelopmentGroup = code => Math.min(code, 4);
   function metricSelect(id, defaultValue, includeRegions = false) {
     const select = get(id);
     if (includeRegions) select.add(new Option('Regija', 'region'));
@@ -388,7 +393,8 @@
 
   scatter = window.createScatter({
     model: {data, mappedSpecialResults, byId, metrics, regions, selectedRegions, developmentLabels, xyReferences},
-    formatting: {metricLabel, legendMetricLabel, metricValue, isDifference, percent, number, wageEur, metricClass, rangeLabels, xyReferenceLabel},
+    formatting: {metricLabel, legendMetricLabel, metricValue, isDifference, percent, number, wageEur,
+      mapColorClass, mapRangeLabels, mapDevelopmentGroup, mapMetricLabel: key => legendScale(key, mapBreaks[key]).label, xyReferenceLabel},
     view: {metricSelect, showPlotValues, summarizeSelectedRegions, isChartVisible},
     interaction: {touchPair, wheelScale, onHover: setHover, onChoose: entry => {
       if (syncVisualFilters.checked) clearTableFilters(true);

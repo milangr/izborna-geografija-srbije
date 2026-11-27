@@ -26,6 +26,10 @@ Cilj je olakšati istraživanje geografskih obrazaca glasanja i poređenje opšt
 
 Za kosovske opštine nisu dostupni uporedivi demografski pokazatelji. Pojednostavljene granice služe za prikaz, ne za precizno utvrđivanje administrativnih granica. Detaljnija objašnjenja nalaze se u odjeljku **Napomene i izvori** na [stranici projekta](https://milangr.github.io/izborna-geografija-srbije/).
 
+## Skale boja
+
+Boje mape i XY krugova koriste iste četiri klase: narandžastu, svijetlonarandžastu, svijetloplavu i plavu. Pragovi razlike na 1.000 izašlih su −50, 0 i 50, razlike glasova −5.000, 0 i 5.000, a zarada 750, 800 i 850 €. Udjeli SNS i SL koriste zajedničke fiksne pragove 35%, 50% i 65%. Ostali brojčani pokazatelji koriste zaokružene kvartile svih opština s dostupnim podatkom; pragovi se ne mijenjaju filtriranjem. Razvijenost ide od IV (uključujući devastiranu podgrupu V) do I. Regije imaju zasebne kategorijske boje. Gustina tačaka na mapi zadržava tri nivoa.
+
 ## Licenca i kontakt
 
 Izvorni kod projekta dostupan je pod [MIT licencom](LICENSE). Podaci, geometrije i drugi materijali preuzeti od trećih strana zadržavaju uslove svojih izvora i nisu obuhvaćeni ovom licencom.
