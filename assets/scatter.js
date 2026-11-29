@@ -314,6 +314,19 @@
     }
 
     function showScatterValues(entry) {
+      const colorKey = colorControl.value;
+      const legendAttribute = colorKey === 'region' ? 'region'
+        : colorKey === 'developmentGroup2014' ? 'development' : 'level';
+      const colorClass = !entry ? null : colorKey === 'region' ? entry.region
+        : !Number.isFinite(entry[colorKey]) ? null
+          : colorKey === 'developmentGroup2014' ? mapDevelopmentGroup(entry[colorKey])
+            : mapColorClass(entry[colorKey], colorKey);
+      for (const item of legend.children) {
+        const active = colorClass != null && item.dataset[legendAttribute] === String(colorClass);
+        item.classList.toggle('is-selected', active);
+        if (active) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      }
       sizeLegend.querySelector('.scatter-size-selected')?.remove();
       if (entry) {
         const dot = points.get(entry.id);

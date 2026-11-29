@@ -424,6 +424,8 @@ select { display: block; width: 100%; margin-top: .75rem; padding: .4rem .55rem;
 .scatter-regions li { display: flex; align-items: baseline; gap: .35rem; }
 .scatter-regions li::before { content: ''; flex: 0 0 10px; height: 10px; background: var(--region-color); border-radius: 50%; }
 .scatter-regions .is-inactive { opacity: .4; }
+.scatter-regions li.is-selected { font-weight: 800; color: var(--ink); }
+.scatter-regions li.is-selected::before { outline: 2px solid #162b40; outline-offset: 2px; }
 .scatter-regions .scatter-color-title { grid-column: 1 / -1; font-weight: 650; }
 .scatter-regions .scatter-color-title::before { content: none; }
 .scatter-size { display: flex; flex-direction: column; gap: .32rem; align-items: center; white-space: nowrap; }

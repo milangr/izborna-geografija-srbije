@@ -236,6 +236,45 @@ export async function runScenarios({evaluate, cdp, reload}) {
     svg.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     return retained;
   })()`);
+  await check('XY color legend follows hover, selection and color metric changes', `(() => {
+    const svg = document.querySelector('.scatter-plot');
+    const legend = document.querySelector('.scatter-regions');
+    const original = qa.get('scatter-color').value;
+    const active = () => [...legend.querySelectorAll('.is-selected')];
+    const matches = (dot, attribute) => active().length === 1
+      && active()[0].dataset[attribute] === dot.dataset[attribute]
+      && active()[0].getAttribute('aria-current') === 'true'
+      && getComputedStyle(active()[0], '::before').outlineStyle === 'solid';
+    const hover = dot => dot.dispatchEvent(new PointerEvent('pointermove', {bubbles: true, pointerType: 'mouse'}));
+    const leave = () => svg.dispatchEvent(new PointerEvent('pointerleave'));
+    const clear = () => svg.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    try {
+      for (const [metric, attribute] of [['region', 'region'], ['snsShare', 'level'], ['developmentGroup2014', 'development']]) {
+        qa.change('scatter-color', metric);
+        const dots = [...svg.querySelectorAll('.scatter-mark:not(.is-filtered)')];
+        const first = dots[0];
+        const second = dots.find(dot => dot.dataset[attribute] !== first.dataset[attribute]);
+        if (!second || active().length) return false;
+        hover(first);
+        if (!matches(first, attribute)) return false;
+        leave();
+        if (active().length) return false;
+        first.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+        if (!matches(first, attribute)) return false;
+        hover(second);
+        if (!matches(second, attribute)) return false;
+        leave();
+        if (!matches(first, attribute)) return false;
+        qa.change('scatter-color', 'registeredVoters');
+        if (!matches(first, 'level')) return false;
+        clear();
+        if (active().length) return false;
+      }
+      return true;
+    } finally {
+      leave(); clear(); qa.change('scatter-color', original);
+    }
+  })()`);
   await check('regional axes follow hover and restore the clicked municipality', `(() => {
     const dots = [...document.querySelectorAll('.region-box-point')].slice(0, 2);
     const matches = dot => {
