@@ -13,7 +13,7 @@
       const censusAge = sources.ageGroups2022?.[entry.name];
       entry.censusPopulation2022 = censusAge?.total ?? null;
       for (const [field, group] of Object.entries({age0_14Share: 'age0_14', youthShare: 'age15_29',
-        age30_44Share: 'age30_44', age45_64Share: 'age45_64', age65PlusShare: 'age65Plus'})) {
+        age30_44Share: 'age30_44', age45_59Share: 'age45_59', age60_74Share: 'age60_74', age75PlusShare: 'age75Plus'})) {
         entry[field] = censusAge ? 100 * censusAge[group] / censusAge.total : null;
       }
       const socioeconomic = sources.socioeconomicData?.[entry.name];

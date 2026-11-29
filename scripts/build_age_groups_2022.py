@@ -1,4 +1,4 @@
-"""Build five municipality age shares from the RZS 2022 Census table."""
+"""Build six municipality age shares from the RZS 2022 Census table."""
 
 import json
 import re
@@ -40,8 +40,9 @@ def census_rows():
                     "age0_14": sum(int(cells[column]) for column in "DEF"),
                     "age15_29": sum(int(cells[column]) for column in "GHI"),
                     "age30_44": sum(int(cells[column]) for column in "JKL"),
-                    "age45_64": sum(int(cells[column]) for column in "MNOP"),
-                    "age65Plus": sum(int(cells[column]) for column in "QRSTU"),
+                    "age45_59": sum(int(cells[column]) for column in "MNO"),
+                    "age60_74": sum(int(cells[column]) for column in "PQR"),
+                    "age75Plus": sum(int(cells[column]) for column in "STU"),
                 }
                 total = int(cells["C"])
                 if sum(groups.values()) != total:

@@ -39,8 +39,9 @@ COLUMNS = [
     ("age0_14Share", "Uzrast 0-14 (%)", "percent"),
     ("youthShare", "Uzrast 15-29 (%)", "percent"),
     ("age30_44Share", "Uzrast 30-44 (%)", "percent"),
-    ("age45_64Share", "Uzrast 45-64 (%)", "percent"),
-    ("age65PlusShare", "Uzrast 65+ (%)", "percent"),
+    ("age45_59Share", "Uzrast 45-59 (%)", "percent"),
+    ("age60_74Share", "Uzrast 60-74 (%)", "percent"),
+    ("age75PlusShare", "Uzrast 75+ (%)", "percent"),
     ("higherEducationShare", "Više ili visoko obrazovanje (2022) (%)", "percent"),
 ]
 

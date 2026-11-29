@@ -60,10 +60,20 @@ test('model preserves source objects and creates all 185 unique rows', () => {
   const censusRows = first.tableData.filter(row => Number.isFinite(row.censusPopulation2022));
   assert.equal(censusRows.length, 161);
   for (const row of censusRows) {
-    const sum = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_64Share', 'age65PlusShare']
+    const sum = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_59Share', 'age60_74Share', 'age75PlusShare']
       .reduce((total, key) => total + row[key], 0);
     assert.ok(Math.abs(sum - 100) < 1e-10, row.name);
   }
+});
+
+test('census age bands use the correct five-year source columns at 60 and 75', () => {
+  const source = JSON.parse(execFileSync(process.env.PYTHON || 'python', ['-c',
+    "import sys,json; sys.path.insert(0,'scripts'); from build_age_groups_2022 import census_rows; print(json.dumps(next(row for rows in census_rows().values() for row in rows if row['total']==6647003)))"],
+  {encoding: 'utf8', windowsHide: true}));
+  // RZS source, Republic of Serbia, total-sex row: 45-49 through 85+.
+  assert.equal(source.age45_59, 475882 + 453104 + 448883);
+  assert.equal(source.age60_74, 471906 + 502140 + 434378);
+  assert.equal(source.age75Plus, 239194 + 175492 + 117651);
 });
 
 test('filters distinguish unrestricted, empty, zero and missing values', () => {
@@ -102,13 +112,13 @@ test('aggregate vote shares use votes rather than an average of percentages', ()
 test('demographic totals use populations of municipalities with available shares', () => {
   const {electionCalculations: c} = load(['assets/calculations.js']);
   const total = c.aggregateEntries([
-    {population: 100, censusPopulation2022: 200, age0_14Share: 10, youthShare: 10, age65PlusShare: 20, higherEducationShare: 30},
-    {population: 300, censusPopulation2022: 200, age0_14Share: 30, youthShare: 20, age65PlusShare: 40, higherEducationShare: 50},
-    {population: 600, youthShare: null, age65PlusShare: null, higherEducationShare: null},
+    {population: 100, censusPopulation2022: 200, age0_14Share: 10, youthShare: 10, age75PlusShare: 20, higherEducationShare: 30},
+    {population: 300, censusPopulation2022: 200, age0_14Share: 30, youthShare: 20, age75PlusShare: 40, higherEducationShare: 50},
+    {population: 600, youthShare: null, age75PlusShare: null, higherEducationShare: null},
   ]);
   assert.equal(total.age0_14Share, 20);
   assert.equal(total.youthShare, 15);
-  assert.equal(total.age65PlusShare, 30);
+  assert.equal(total.age75PlusShare, 30);
   assert.equal(total.higherEducationShare, 45);
   assert.equal(c.aggregateEntries([{population: 100, youthShare: null}]).youthShare, null);
 });
@@ -139,7 +149,7 @@ test('Python export and site agree on row coverage, vote totals and turnout', ()
   }
   for (const [header, key] of [['Uzrast 0-14 (%)', 'age0_14Share'],
     ['Uzrast 15-29 (%)', 'youthShare'], ['Uzrast 30-44 (%)', 'age30_44Share'],
-    ['Uzrast 45-64 (%)', 'age45_64Share'], ['Uzrast 65+ (%)', 'age65PlusShare'],
+    ['Uzrast 45-59 (%)', 'age45_59Share'], ['Uzrast 60-74 (%)', 'age60_74Share'], ['Uzrast 75+ (%)', 'age75PlusShare'],
     ['Više ili visoko obrazovanje (2022) (%)', 'higherEducationShare']]) {
     assert.ok(Math.abs(exported.at(-1)[exported[0].indexOf(header)] - totals[key] / 100) < 1e-12);
   }

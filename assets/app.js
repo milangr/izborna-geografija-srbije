@@ -287,7 +287,7 @@
       voteDifference: signedWholeNumber.format, differencePer1000: signedDecimal.format,
       areaKm2: number.format, votes: percent, snsShare: percent,
       age0_14Share: percent, youthShare: percent, age30_44Share: percent,
-      age45_64Share: percent, age65PlusShare: percent, higherEducationShare: percent,
+      age45_59Share: percent, age60_74Share: percent, age75PlusShare: percent, higherEducationShare: percent,
     };
     return Object.fromEntries(Object.entries(formatters).map(([key, format]) =>
       [key, Number.isFinite(totals[key]) ? format(totals[key]) : '-']));

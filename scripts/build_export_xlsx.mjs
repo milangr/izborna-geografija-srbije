@@ -61,7 +61,7 @@ sheet.getRange(layout.dataRange('A')).format.numberFormat = '#,##0';
 sheet.getRange(layout.dataRange(wageColumn)).format.numberFormat = '#,##0';
 const percentHeaders = ['Udio SL (%)', 'Udio SNS (%)', 'Nevažeći listići (%)',
   'Izlaznost (%)', 'Uzrast 0-14 (%)', 'Uzrast 15-29 (%)', 'Uzrast 30-44 (%)',
-  'Uzrast 45-64 (%)', 'Uzrast 65+ (%)', 'Više ili visoko obrazovanje (2022) (%)'];
+  'Uzrast 45-59 (%)', 'Uzrast 60-74 (%)', 'Uzrast 75+ (%)', 'Više ili visoko obrazovanje (2022) (%)'];
 for (let c = 6; c <= rows[0].length - 2; c++) {
   const header = rows[0][c - 1];
   const letter = columnLetter(c);
@@ -76,6 +76,10 @@ for (const [index, expected] of layout.expectedValues.entries()) {
 await fs.mkdir(path('outputs'), {recursive: true});
 const preview = await workbook.render({sheetName: sheet.name, range: `${wageColumn}1:${differenceColumn}${Math.min(8, layout.lastRow)}`, scale: 1.5, format: 'png'});
 await fs.writeFile(path('outputs/export-preview.png'), new Uint8Array(await preview.arrayBuffer()));
+const ageStart = columnLetter(rows[0].indexOf('Uzrast 0-14 (%)') + 1);
+const ageEnd = columnLetter(rows[0].indexOf('Uzrast 75+ (%)') + 1);
+const agePreview = await workbook.render({sheetName: sheet.name, range: `${ageStart}1:${ageEnd}${Math.min(8, layout.lastRow)}`, scale: 1.5, format: 'png'});
+await fs.writeFile(path('outputs/export-age-preview.png'), new Uint8Array(await agePreview.arrayBuffer()));
 const output = await SpreadsheetFile.exportXlsx(workbook);
 await output.save(path('data/izborna-geografija-srbije-2026.xlsx'));
 console.log(`Wrote ${rows.length - 2} municipality rows including the normalized vote difference`);

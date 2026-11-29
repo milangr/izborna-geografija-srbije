@@ -30,8 +30,9 @@
       age0_14Share: populationWeighted('age0_14Share', 'censusPopulation2022'),
       youthShare: populationWeighted('youthShare', 'censusPopulation2022'),
       age30_44Share: populationWeighted('age30_44Share', 'censusPopulation2022'),
-      age45_64Share: populationWeighted('age45_64Share', 'censusPopulation2022'),
-      age65PlusShare: populationWeighted('age65PlusShare', 'censusPopulation2022'),
+      age45_59Share: populationWeighted('age45_59Share', 'censusPopulation2022'),
+      age60_74Share: populationWeighted('age60_74Share', 'censusPopulation2022'),
+      age75PlusShare: populationWeighted('age75PlusShare', 'censusPopulation2022'),
       higherEducationShare: populationWeighted('higherEducationShare'),
       averageNetWage2025: municipalAverage('averageNetWage2025'),
     };

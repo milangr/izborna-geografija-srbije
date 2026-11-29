@@ -33,7 +33,7 @@ export async function runScenarios({evaluate, cdp, reload}) {
     const header = document.querySelector('.region-bars-panel > .panel-header');
     const legend = document.getElementById('region-box-size-legend');
     const height = header.getBoundingClientRect().height;
-    const stable = ['population', 'votes', 'age65PlusShare', 'stations', 'averageNetWage2025'].every(key => {
+    const stable = ['population', 'votes', 'age75PlusShare', 'stations', 'averageNetWage2025'].every(key => {
       qa.change('region-box-size', key);
       const headerRect = header.getBoundingClientRect();
       const legendRect = legend.getBoundingClientRect();
@@ -124,7 +124,7 @@ export async function runScenarios({evaluate, cdp, reload}) {
       && panel.querySelector('[data-metric="listVotes"] td').textContent === total.cells[index].textContent;
   })()`);
   await check('sidebar measure tooltip stays above its label and allows source links', `(async () => {
-    const heading = qa.get('selection-summary').querySelector('th[data-metric="age65PlusShare"]');
+    const heading = qa.get('selection-summary').querySelector('th[data-metric="age75PlusShare"]');
     const label = heading.querySelector('.selection-summary-label');
     const popup = qa.get('selection-summary-help');
     heading.dispatchEvent(new MouseEvent('mouseover', {bubbles: true}));
@@ -154,7 +154,7 @@ export async function runScenarios({evaluate, cdp, reload}) {
     const aggregate = window.electionCalculations.aggregateEntries;
     const format = value => new Intl.NumberFormat('sr-Latn-RS', {maximumFractionDigits: 1}).format(value) + '%';
     const all = aggregate(rows), belgrade = aggregate(rows.filter(row => row.region === 'RS11'));
-    const ages = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_64Share', 'age65PlusShare'];
+    const ages = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_59Share', 'age60_74Share', 'age75PlusShare'];
     const largest = Math.max(...ages.map(key => all[key]));
     for (const key of [...ages, 'higherEducationShare']) {
       const sidebar = qa.get('selection-summary').querySelector('[data-metric="' + key + '"] td');
@@ -173,7 +173,7 @@ export async function runScenarios({evaluate, cdp, reload}) {
   await check('summary follows clicked municipality and keeps it during hover', `(() => {
     const model = window.createElectionDataModel(window);
     const dots = [...document.querySelectorAll('.scatter-mark:not(.is-filtered)')]
-      .filter(dot => Number.isFinite(model.byId.get(dot.dataset.unitId)?.age65PlusShare)).slice(0, 2);
+      .filter(dot => Number.isFinite(model.byId.get(dot.dataset.unitId)?.age75PlusShare)).slice(0, 2);
     const entry = model.byId.get(dots[0].dataset.unitId);
     dots[0].dispatchEvent(new MouseEvent('click', {bubbles: true}));
     const panel = qa.get('selection-summary');
@@ -181,10 +181,10 @@ export async function runScenarios({evaluate, cdp, reload}) {
     dots[1].dispatchEvent(new PointerEvent('pointermove', {bubbles: true, pointerType: 'mouse'}));
     const correct = panel.querySelector('.selection-summary-scope').textContent === entry.name
       && panel.querySelector('[data-metric="listVotes"] td').textContent === expected;
-    const ages = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_64Share', 'age65PlusShare'];
+    const ages = ['age0_14Share', 'youthShare', 'age30_44Share', 'age45_59Share', 'age60_74Share', 'age75PlusShare'];
     const largest = Math.max(...ages.map(key => entry[key]));
-    const ageBar = panel.querySelector('[data-metric="age65PlusShare"] .selection-summary-age-bar');
-    const barCorrect = Math.abs(parseFloat(ageBar.style.width) - 100 * entry.age65PlusShare / largest) < .01;
+    const ageBar = panel.querySelector('[data-metric="age75PlusShare"] .selection-summary-age-bar');
+    const barCorrect = Math.abs(parseFloat(ageBar.style.width) - 100 * entry.age75PlusShare / largest) < .01;
     const svg = document.querySelector('.scatter-plot');
     svg.dispatchEvent(new PointerEvent('pointerleave'));
     svg.dispatchEvent(new MouseEvent('click', {bubbles: true}));

@@ -34,8 +34,9 @@
       age0_14Share: {label: 'Uzrast 0-14 (%)', unit: '%', breaks: [13, 15], format: percent},
       youthShare: {label: 'Uzrast 15-29 (%)', unit: '%', breaks: [14.5, 15.5], format: percent},
       age30_44Share: {label: 'Uzrast 30-44 (%)', unit: '%', breaks: [18, 21], format: percent},
-      age45_64Share: {label: 'Uzrast 45-64 (%)', unit: '%', breaks: [27, 30], format: percent},
-      age65PlusShare: {label: 'Uzrast 65+ (%)', unit: '%', breaks: [20, 25], format: percent},
+      age45_59Share: {label: 'Uzrast 45-59 (%)', unit: '%', breaks: [20, 23], format: percent},
+      age60_74Share: {label: 'Uzrast 60-74 (%)', unit: '%', breaks: [20, 25], format: percent},
+      age75PlusShare: {label: 'Uzrast 75+ (%)', unit: '%', breaks: [7, 10], format: percent},
     };
     const metricValue = (entry, key) => Number.isFinite(entry[key])
       ? (metrics[key].format || wholeNumber.format)(entry[key]) : '-';
@@ -71,7 +72,7 @@
       ...['votes', 'snsShare', 'differencePer1000', 'voteDifference', 'listVotes', 'snsVotes',
         'invalidShare', 'turnout', 'validVotes', 'votersAttended', 'registeredVoters',
         'population', 'density', 'areaKm2', 'stations', 'higherEducationShare',
-        'age0_14Share', 'youthShare', 'age30_44Share', 'age45_64Share', 'age65PlusShare']
+        'age0_14Share', 'youthShare', 'age30_44Share', 'age45_59Share', 'age60_74Share', 'age75PlusShare']
         .map(key => metricColumns.find(column => column.key === key)),
     ];
     const sourceLinks = {
@@ -110,8 +111,9 @@
       age0_14Share: ['Udio stanovnika od 0 do 14 godina prema Popisu 2022; zbir grupa 0-4, 5-9 i 10-14.', ['ages']],
       youthShare: ['Udio stanovnika od 15 do 29 godina prema Popisu 2022; zbir grupa 15-19, 20-24 i 25-29.', ['ages']],
       age30_44Share: ['Udio stanovnika od 30 do 44 godine prema Popisu 2022; zbir grupa 30-34, 35-39 i 40-44.', ['ages']],
-      age45_64Share: ['Udio stanovnika od 45 do 64 godine prema Popisu 2022; zbir grupa 45-49, 50-54, 55-59 i 60-64.', ['ages']],
-      age65PlusShare: ['Udio stanovnika od 65 godina naviše prema Popisu 2022.', ['ages']],
+      age45_59Share: ['Udio stanovnika od 45 do 59 godina prema Popisu 2022; zbir grupa 45-49, 50-54 i 55-59.', ['ages']],
+      age60_74Share: ['Udio stanovnika od 60 do 74 godine prema Popisu 2022; zbir grupa 60-64, 65-69 i 70-74.', ['ages']],
+      age75PlusShare: ['Udio stanovnika od 75 godina naviše prema Popisu 2022; zbir grupa 75-79, 80-84 i 85+.', ['ages']],
       higherEducationShare: ['Udio stanovnika od 15 godina naviše s višim ili visokim obrazovanjem prema Popisu 2022.', ['education', 'educationShare']],
       averageNetWage2025: ['Prosječna mjesečna neto zarada u 2025. prema prebivalištu zaposlenih.\nPribližan prikaz u EUR: izvorni RSD iznos podijeljen kursom 117,2026.\nFilter koristi EUR.', ['wages', 'exchangeRate']],
     };

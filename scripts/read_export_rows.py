@@ -17,7 +17,7 @@ data.sort(key=lambda entry: entry["name"].casefold())
 age_source = (Path(__file__).resolve().parents[1] / "data/age-groups-2022.js").read_text(encoding="utf-8")
 age_groups = json.loads(age_source[age_source.index("{"):age_source.rindex("}") + 1])
 age_fields = {"age0_14Share": "age0_14", "youthShare": "age15_29", "age30_44Share": "age30_44",
-              "age45_64Share": "age45_64", "age65PlusShare": "age65Plus"}
+              "age45_59Share": "age45_59", "age60_74Share": "age60_74", "age75PlusShare": "age75Plus"}
 
 for entry in data:
     census = age_groups.get(entry["name"])

@@ -5,7 +5,7 @@
     const body = panel.querySelector('tbody');
     const scope = panel.querySelector('.selection-summary-scope');
     const ageKeys = new Set(['age0_14Share', 'youthShare', 'age30_44Share',
-      'age45_64Share', 'age65PlusShare']);
+      'age45_59Share', 'age60_74Share', 'age75PlusShare']);
     const countKeys = new Set(['population', 'registeredVoters', 'votersAttended', 'validVotes']);
     const listKeys = new Set(['votes', 'snsShare', 'listVotes', 'snsVotes']);
     const percentKeys = new Set(['votes', 'snsShare', 'higherEducationShare']);
